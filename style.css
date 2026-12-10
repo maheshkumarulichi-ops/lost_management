@@ -1,0 +1,18 @@
+:root{--bg:#f3f7ff;--card:#fff;--ink:#0a1738;--mute:#52618a;--line:#d6e0f5;--blue:#1d5cff;--cyan:#007c99;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#07112b;--card:#0f1d42;--ink:#eef4ff;--mute:#9fb0d8;--line:#243766;--cyan:#4fe3ff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#07112b;--card:#0f1d42;--ink:#eef4ff;--mute:#9fb0d8;--line:#243766;--cyan:#4fe3ff;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Sora,system-ui,sans-serif}
+main{max-width:940px;margin:auto;padding:16px}
+h1{font-size:clamp(28px,6vw,46px);line-height:1.15;margin:0 0 8px}h2{margin:8px 0 12px;font-size:22px}h3{margin:0;font-size:16px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:8px 0 16px}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:10px 14px}
+button{cursor:pointer;white-space:nowrap}button.p,nav button[aria-current=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+input,select,textarea{width:100%}label{display:block;font-size:13px;color:var(--mute)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.hero{background:linear-gradient(135deg,#07163f,#1d5cff);color:#fff;border-radius:20px;padding:28px 22px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.pic{height:110px;border-radius:10px;background:var(--bg);display:grid;place-items:center;font-size:48px;overflow:hidden}.pic img{width:100%;height:100%;object-fit:cover}
+small{color:var(--mute)}.tag{color:var(--cyan);font-weight:600;font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap}form{display:grid;gap:10px;max-width:520px}
