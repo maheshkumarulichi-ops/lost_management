@@ -1,15 +1,22 @@
-!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Smart Campus Lost &amp; Found</title>
-<meta name="claude:search" content="Clickable prototype of a campus lost and found website. Students report lost or found items, search them, see possible matches and send claims that an admin reviews. Navy and electric blue dashboard.">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="static/style.css">
-</head>
-<body>
-<main id="app"></main>
-<script src="static/script.js"></script>
-</body>
-</html>
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Test backend
+        run: python -m unittest discover -s tests -v
+      - name: Check JavaScript syntax
+        run: node --check static/script.js
