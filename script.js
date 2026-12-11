@@ -1,4 +1,4 @@
-const icons={Bottle:'🧴','ID card':'🪪',Wallet:'👛',Book:'📘',Keys:'🔑',Phone:'📱',Other:'🎒'};
+ const icons={Bottle:'🧴','ID card':'🪪',Wallet:'👛',Book:'📘',Keys:'🔑',Phone:'📱',Other:'🎒'};
 let items=[],claims=[],matches=[],user=null,view='Home',q='',filter='All',note='';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
